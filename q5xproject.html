@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07070a">
+<meta name="description" content="q*5x Code — Création de sites web pour entreprises et shops.">
+<title>q*5x Code — Créons votre présence en ligne</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#07070a;--panel:#101015;--white:#f5f5f7;--muted:#a0a0ad;--line:rgba(255,255,255,.1);--accent:#a78bfa;--cyan:#67e8f9;--glow:rgba(167,139,250,.32)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{background:var(--bg);color:var(--white);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 15%,rgba(99,60,180,.12),transparent 35%),radial-gradient(ellipse at 85% 55%,rgba(32,150,180,.08),transparent 32%),linear-gradient(180deg,#08080c,#050507 70%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.7}
+.noise{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.cursor-glow{position:fixed;width:280px;height:280px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(167,139,250,.09),transparent 68%);transform:translate(-50%,-50%);mix-blend-mode:screen}
+header{height:78px;position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid transparent;transition:.35s;background:rgba(7,7,10,.42);backdrop-filter:blur(16px)}
+header.scrolled{border-color:var(--line);background:rgba(7,7,10,.85)}
+.brand{font-size:1.28rem;font-weight:700;letter-spacing:-1px}.brand span{color:var(--accent)}
+.nav{display:flex;align-items:center;gap:32px}.nav a{font-size:.85rem;color:#c5c5ce;transition:.25s}.nav a:hover{color:white}
+.nav .nav-cta{padding:11px 17px;border:1px solid rgba(167,139,250,.5);border-radius:8px;color:white}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:1.6rem;cursor:pointer}
+.hero{min-height:100svh;display:grid;place-items:center;position:relative;padding:130px 7% 90px;perspective:1200px;text-align:center;overflow:hidden}
+.hero-orb{position:absolute;width:min(65vw,650px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(125,75,220,.2),rgba(40,120,160,.06) 42%,transparent 68%);filter:blur(12px);animation:orb 8s ease-in-out infinite;pointer-events:none}
+.hero-grid{position:absolute;inset:0;opacity:.17;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,transparent,black 22%,black 65%,transparent);transform:perspective(600px) rotateX(58deg) scale(1.7) translateY(28%);transform-origin:bottom}
+.hero-content{position:relative;z-index:2;max-width:950px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.035);font: .72rem 'DM Mono',monospace;color:#c9c4d6;letter-spacing:1px;text-transform:uppercase}
+.dot{width:7px;height:7px;background:#a78bfa;border-radius:50%;box-shadow:0 0 13px #a78bfa;animation:pulse 1.8s infinite}
+.logo-3d{font-size:clamp(4rem,13vw,9.7rem);font-weight:700;letter-spacing:-.095em;line-height:1.12;margin:35px 0 12px;display:inline-block;transform-style:preserve-3d;animation:logoFloat 5s ease-in-out infinite;text-shadow:1px 1px 0 #8060c8,2px 2px 0 #6849a9,3px 3px 0 #503786,4px 4px 0 #38265f,8px 12px 35px rgba(145,100,255,.4),0 0 65px rgba(167,139,250,.23)}
+.logo-3d .star{color:#c4b5fd;text-shadow:0 0 18px #a78bfa,0 0 50px #8b5cf6}
+.hero h1{font-size:clamp(1.35rem,3.2vw,2.25rem);font-weight:500;letter-spacing:-1px}
+.gradient-text{background:linear-gradient(100deg,#fff 5%,#c4b5fd 45%,#67e8f9 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:600px;margin:18px auto 0;color:var(--muted);font-size:1rem;line-height:1.8}
+.hero-actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:9px;font-weight:600;font-size:.9rem;transition:transform .25s,box-shadow .25s,border-color .25s}
+.btn:hover{transform:translateY(-4px)}
+.btn-primary{background:linear-gradient(110deg,#a78bfa,#7c5ce0);color:#09070f;box-shadow:0 8px 30px rgba(139,92,246,.25)}
+.btn-primary:hover{box-shadow:0 12px 42px rgba(139,92,246,.42)}
+.btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.btn-ghost:hover{border-color:rgba(167,139,250,.6)}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font: .68rem 'DM Mono',monospace;letter-spacing:2px;color:#777;display:flex;flex-direction:column;align-items:center;gap:9px}
+.scroll-hint:after{content:"";height:32px;width:1px;background:linear-gradient(var(--accent),transparent);animation:scrollline 1.6s infinite}
+section{padding:115px 7%;position:relative}
+.section-head{max-width:720px;margin-bottom:48px}
+.kicker{font: .72rem 'DM Mono',monospace;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+.section-head h2{font-size:clamp(2rem,5vw,3.7rem);line-height:1.08;letter-spacing:-2px}
+.section-head p{color:var(--muted);line-height:1.8;margin-top:17px;max-width:620px}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
+.about-copy{font-size:1.05rem;line-height:1.95;color:#b9b9c4}.about-copy strong{color:white}
+.about-copy p+p{margin-top:17px}
+.visual-stage{height:390px;position:relative;display:grid;place-items:center;perspective:900px}
+.cube-wrap{width:190px;height:190px;position:relative;transform-style:preserve-3d;animation:spinCube 18s linear infinite}
+.cube-face{position:absolute;inset:0;border:1px solid rgba(196,181,253,.65);background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(103,232,249,.035));box-shadow:inset 0 0 40px rgba(167,139,250,.09),0 0 30px rgba(167,139,250,.08);display:grid;place-items:center;font-size:2rem;color:#d9ceff;backdrop-filter:blur(4px)}
+.front{transform:translateZ(95px)}.back{transform:rotateY(180deg) translateZ(95px)}.right{transform:rotateY(90deg) translateZ(95px)}.left{transform:rotateY(-90deg) translateZ(95px)}.top{transform:rotateX(90deg) translateZ(95px)}.bottom{transform:rotateX(-90deg) translateZ(95px)}
+.ring{position:absolute;width:310px;height:110px;border:1px solid rgba(103,232,249,.35);border-radius:50%;transform:rotateX(70deg) rotateZ(-20deg);box-shadow:0 0 24px rgba(103,232,249,.1);animation:ring 8s linear infinite}
+.ring.two{width:360px;height:145px;border-color:rgba(167,139,250,.35);transform:rotateX(70deg) rotateZ(35deg);animation-direction:reverse}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:38px}
+.stat{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:17px;border-radius:12px}
+.stat b{display:block;font-size:1.3rem;color:#d8ccff}.stat span{font-size:.75rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;min-height:260px;padding:28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));overflow:hidden;transform-style:preserve-3d;transition:border-color .35s,background .35s,transform .15s;will-change:transform}
+.card:before{content:"";position:absolute;width:180px;height:180px;right:-90px;top:-100px;background:var(--glow);filter:blur(45px);opacity:.65;transition:.4s}
+.card:hover{border-color:rgba(167,139,250,.5);background:linear-gradient(145deg,rgba(167,139,250,.09),rgba(255,255,255,.015))}
+.card-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.25);margin-bottom:26px;box-shadow:0 0 25px rgba(167,139,250,.1)}
+.card h3{font-size:1.2rem;margin-bottom:12px;transform:translateZ(20px)}
+.card p{font-size:.9rem;line-height:1.75;color:var(--muted);transform:translateZ(12px)}
+.card-number{position:absolute;right:23px;bottom:17px;color:rgba(255,255,255,.13);font:1.6rem 'DM Mono',monospace}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.project{min-height:230px;border:1px solid var(--line);border-radius:16px;padding:27px;position:relative;overflow:hidden;background:linear-gradient(135deg,#14121d,#0c1015)}
+.project:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;right:-75px;bottom:-155px;background:radial-gradient(circle,rgba(103,232,249,.17),transparent 70%)}
+.project-tag{font: .68rem 'DM Mono',monospace;color:var(--cyan);letter-spacing:1px;text-transform:uppercase}
+.project h3{font-size:1.45rem;margin:16px 0 9px}.project p{color:var(--muted);line-height:1.7;max-width:420px;font-size:.9rem}
+.project-mark{position:absolute;right:25px;top:20px;font-size:3.3rem;opacity:.13;font-weight:700}
+.note{margin-top:22px;color:#9292a0;font-size:.8rem;line-height:1.7}
+.warning-card{border:1px solid rgba(255,190,110,.22);background:linear-gradient(120deg,rgba(255,190,110,.06),rgba(255,255,255,.015));border-radius:15px;padding:27px;display:flex;gap:20px;align-items:flex-start}
+.warning-icon{font-size:1.5rem}.warning-card h3{margin-bottom:8px}.warning-card p{color:var(--muted);line-height:1.8;font-size:.92rem}
+.contact-panel{border:1px solid rgba(167,139,250,.25);border-radius:22px;padding:clamp(28px,6vw,65px);background:radial-gradient(ellipse at 85% 10%,rgba(167,139,250,.14),transparent 45%),linear-gradient(135deg,#121019,#0b0b10);position:relative;overflow:hidden}
+.contact-panel h2{font-size:clamp(2.2rem,6vw,4.6rem);letter-spacing:-2px;max-width:650px;line-height:1.04}
+.contact-panel p{color:var(--muted);margin:18px 0 27px;line-height:1.8;max-width:550px}
+.contact-orb{position:absolute;width:250px;height:250px;border-radius:50%;right:5%;top:10%;border:1px solid rgba(167,139,250,.3);box-shadow:inset 0 0 70px rgba(167,139,250,.09),0 0 70px rgba(167,139,250,.1);animation:orb 7s infinite}
+.contact-orb:before,.contact-orb:after{content:"";position:absolute;inset:22px;border:1px solid rgba(103,232,249,.24);border-radius:50%;transform:rotateX(65deg)}
+.contact-orb:after{transform:rotateY(65deg)}
+footer{padding:30px 7%;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;color:#858591;font-size:.78rem}
+footer strong{color:#ddd}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.12s}.delay-2{transition-delay:.24s}.delay-3{transition-delay:.36s}
+#intro{position:fixed;inset:0;z-index:100;background:#07070a;display:grid;place-items:center;transition:opacity .8s ease,visibility .8s ease}
+#intro.hide{opacity:0;visibility:hidden}
+.intro-logo{font-size:clamp(3.4rem,12vw,8rem);font-weight:700;letter-spacing:-.09em;text-shadow:0 0 35px rgba(167,139,250,.55),5px 8px 0 #3f2a70;animation:introIn 1.2s cubic-bezier(.16,1,.3,1) both}
+.intro-logo span{color:#c4b5fd}.intro-sub{font: .68rem 'DM Mono',monospace;letter-spacing:4px;color:#8f8b9b;text-align:center;margin-top:16px;animation:fadeIn 1s .45s both}
+@keyframes introIn{from{opacity:0;transform:translateY(35px) rotateX(35deg) scale(.8);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes logoFloat{0%,100%{transform:rotateX(0) rotateY(-5deg) translateY(0)}50%{transform:rotateX(5deg) rotateY(5deg) translateY(-10px)}}
+@keyframes spinCube{to{transform:rotateX(360deg) rotateY(360deg) rotateZ(180deg)}}
+@keyframes ring{to{transform:rotateX(70deg) rotateZ(340deg)}}
+@keyframes orb{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.12) translateY(-18px)}}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #a78bfa}}
+@keyframes scrollline{0%{transform:scaleY(.35);transform-origin:top;opacity:.3}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.35);transform-origin:bottom;opacity:.3}}
+@media(max-width:850px){.about-grid{grid-template-columns:1fr;gap:10px}.visual-stage{height:330px}.cards{grid-template-columns:1fr 1fr}.nav{gap:18px}}
+@media(max-width:620px){header{height:68px;padding:0 5%}.menu-btn{display:block}.nav{display:none;position:absolute;top:68px;left:0;right:0;padding:22px 6%;background:rgba(8,8,12,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:20px}.nav.open{display:flex}.nav a{font-size:.95rem}.nav .nav-cta{text-align:center}.hero{padding:115px 6% 85px}.logo-3d{font-size:clamp(4rem,19vw,7rem)}section{padding:82px 6%}.cards{grid-template-columns:1fr}.card{min-height:220px}.projects{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px 10px}.stat b{font-size:1.05rem}.stat span{font-size:.68rem}.visual-stage{height:290px}.cube-wrap{transform:scale(.8);animation:spinCubeMobile 18s linear infinite}.ring{width:250px}.ring.two{width:290px}.contact-orb{opacity:.35;right:-100px;top:20%}.contact-panel{padding:28px 23px}.warning-card{padding:21px;gap:13px}footer{padding:25px 6%;flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* --- Q*5X MOTION / 3D UPGRADE --- */
+:root{--mx:0px;--my:0px;--scroll-progress:0}
+body{perspective:1200px}
+body:after{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:conic-gradient(from 180deg at 50% 50%,transparent 0 25%,rgba(139,92,246,.035) 32%,transparent 43%,rgba(34,211,238,.025) 55%,transparent 68%);animation:ambientSpin 48s linear infinite}
+#progressBar{position:fixed;z-index:99;top:0;left:0;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--scroll-progress));background:linear-gradient(90deg,#8b5cf6,#67e8f9,#c4b5fd);box-shadow:0 0 14px #a78bfa}
+.hero-content{transform-style:preserve-3d;will-change:transform}
+.hero-content>*{transform:translateZ(0)}
+.logo-3d{position:relative;transform-style:preserve-3d;will-change:transform;transition:filter .3s}
+.logo-3d:after{content:"q*5x";position:absolute;inset:0;color:transparent;-webkit-text-stroke:1px rgba(196,181,253,.28);transform:translate3d(9px,12px,-24px);filter:blur(.2px);pointer-events:none}
+.hero:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(167,139,250,.12);box-shadow:0 0 80px rgba(139,92,246,.08),inset 0 0 80px rgba(139,92,246,.06);animation:slowOrbit 22s linear infinite}
+.hero:after{content:"";position:absolute;width:520px;height:160px;border:1px solid rgba(103,232,249,.12);border-radius:50%;transform:rotateX(72deg) rotateZ(-20deg);animation:orbitTilt 16s linear infinite}
+.floating-shape{position:absolute;pointer-events:none;transform-style:preserve-3d;will-change:transform;z-index:1;opacity:.72}
+.shape-cube{width:42px;height:42px;left:12%;top:27%;animation:floatCube 10s ease-in-out infinite}
+.shape-cube i{position:absolute;inset:0;border:1px solid rgba(167,139,250,.65);background:rgba(167,139,250,.055);box-shadow:inset 0 0 18px rgba(167,139,250,.1),0 0 18px rgba(167,139,250,.08)}
+.shape-cube i:nth-child(1){transform:translateZ(21px)}.shape-cube i:nth-child(2){transform:rotateY(90deg) translateZ(21px)}.shape-cube i:nth-child(3){transform:rotateY(180deg) translateZ(21px)}.shape-cube i:nth-child(4){transform:rotateY(-90deg) translateZ(21px)}.shape-cube i:nth-child(5){transform:rotateX(90deg) translateZ(21px)}.shape-cube i:nth-child(6){transform:rotateX(-90deg) translateZ(21px)}
+.shape-diamond{right:13%;top:34%;width:30px;height:30px;border:1px solid rgba(103,232,249,.6);transform:rotate(45deg);box-shadow:0 0 24px rgba(103,232,249,.22);animation:diamondDrift 8s ease-in-out infinite}
+.shape-ring{left:18%;bottom:22%;width:65px;height:65px;border:1px solid rgba(167,139,250,.5);border-radius:50%;box-shadow:0 0 22px rgba(167,139,250,.13),inset 0 0 22px rgba(167,139,250,.08);animation:ringFloat 9s ease-in-out infinite}
+.holo-line{height:1px;width:100%;position:absolute;left:0;top:0;background:linear-gradient(90deg,transparent,rgba(167,139,250,.5),rgba(103,232,249,.4),transparent);opacity:.5;animation:scan 7s linear infinite}
+.card,.project,.stat,.warning-card,.contact-panel{transform-style:preserve-3d;backface-visibility:hidden}
+.card:after,.project:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.075) 45%,transparent 65%);transform:translateX(-130%);transition:transform .8s ease}
+.card:hover:after,.project:hover:before{transform:translateX(130%)}
+.card-icon{transform:translateZ(32px);transition:transform .4s}
+.card:hover .card-icon{transform:translateZ(48px) rotateY(18deg) rotateX(-8deg) scale(1.08)}
+.project{transition:transform .25s,border-color .35s,box-shadow .35s}
+.project:hover{border-color:rgba(103,232,249,.35);box-shadow:0 20px 60px rgba(0,0,0,.25),0 0 35px rgba(103,232,249,.07)}
+.project h3,.project p,.project-tag{position:relative;z-index:1;transform:translateZ(20px)}
+.stat{transition:transform .35s,border-color .35s;transform:translateZ(0)}
+.stat:hover{transform:translateY(-7px) rotateX(8deg);border-color:rgba(167,139,250,.45)}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:before{content:"";position:absolute;inset:-80% -20%;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35),transparent 65%);transform:translateX(-100%) rotate(12deg);transition:transform .7s}
+.btn:hover:before{transform:translateX(100%) rotate(12deg)}
+.reveal{filter:blur(5px);transition:opacity .85s ease,transform .85s cubic-bezier(.16,1,.3,1),filter .85s ease}
+.reveal.visible{filter:blur(0)}
+#particles{opacity:.9}
+#starTrail{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+.trail-dot{position:absolute;width:4px;height:4px;border-radius:50%;background:#c4b5fd;box-shadow:0 0 12px 3px rgba(167,139,250,.55);animation:trailFade .65s ease-out forwards}
+.cube-wrap{filter:drop-shadow(0 0 28px rgba(167,139,250,.22))}
+.cube-face{backface-visibility:visible}
+.visual-stage:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.14),transparent 70%);filter:blur(12px);animation:orb 5s ease-in-out infinite;pointer-events:none}
+.contact-panel{transform:perspective(1000px) rotateX(0deg);transition:transform .4s}
+.contact-panel:hover{transform:perspective(1000px) rotateX(1deg)}
+@keyframes ambientSpin{to{transform:rotate(360deg)}}
+@keyframes slowOrbit{to{transform:rotate(360deg)}}
+@keyframes orbitTilt{to{transform:rotateX(72deg) rotateZ(340deg)}}
+@keyframes floatCube{0%,100%{transform:translate3d(0,0,0) rotateX(0) rotateY(0)}50%{transform:translate3d(20px,-30px,65px) rotateX(180deg) rotateY(220deg)}}
+@keyframes diamondDrift{0%,100%{transform:translate3d(0,0,0) rotate(45deg)}50%{transform:translate3d(-18px,26px,55px) rotate(225deg)}}
+@keyframes ringFloat{0%,100%{transform:translate3d(0,0,0) rotateX(65deg)}50%{transform:translate3d(25px,-22px,40px) rotateX(85deg) rotateY(55deg)}}
+@keyframes scan{0%{transform:translateY(-80px);opacity:0}20%,80%{opacity:.55}100%{transform:translateY(500px);opacity:0}}
+@keyframes trailFade{to{transform:scale(0) translateY(-12px);opacity:0}}
+@media(max-width:620px){.floating-shape{opacity:.35}.shape-cube{left:5%;top:22%;transform:scale(.7)}.shape-diamond{right:7%;top:30%}.shape-ring{left:7%;bottom:18%}.hero:before{width:260px;height:260px}.hero:after{width:320px}.cursor-glow{display:none!important}}
+@media(prefers-reduced-motion:reduce){body:after,.floating-shape,#starTrail{display:none!important}.reveal{filter:none}}
+
+
+
+/* ==========================================================
+   Q*5X — FULL 3D EXPERIENCE / MOTION PACK
+   Keep original copy, palette, layout and functionality.
+   ========================================================== */
+:root{
+  --violet:#a78bfa;
+  --cyan:#67e8f9;
+  --deep-side:#08070f;
+  --surface-shadow:0 24px 45px rgba(0,0,0,.48),0 9px 0 rgba(5,4,10,.88),0 0 34px rgba(139,92,246,.09);
+}
+html{perspective:1600px}
+section{transform-style:preserve-3d}
+.section-head,.about-copy{transform-style:preserve-3d}
+.section-head h2{text-shadow:0 4px 22px rgba(0,0,0,.35)}
+/* All content panels become layered, raised 3D objects */
+.card,.project,.stat,.warning-card,.contact-panel{
+  isolation:isolate;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  will-change:transform;
+}
+.card,.project,.stat,.warning-card{
+  border:1px solid rgba(196,181,253,.28);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.2),
+             inset -1px -1px 0 rgba(0,0,0,.55),
+             var(--surface-shadow);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),
+             box-shadow .3s,border-color .3s,filter .3s;
+  animation:panelHover 6.5s ease-in-out infinite;
+}
+.card:nth-child(2),.project:nth-child(2),.stat:nth-child(2){animation-delay:-2.1s}
+.card:nth-child(3),.stat:nth-child(3){animation-delay:-4.2s}
+.card{
+  background:linear-gradient(145deg,rgba(36,29,55,.98),rgba(12,11,19,.98) 62%,rgba(17,21,30,.98));
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.22),
+             inset 0 -7px 0 rgba(0,0,0,.23),
+             0 8px 0 #090810,0 22px 42px rgba(0,0,0,.48),
+             0 0 28px rgba(139,92,246,.08);
+}
+.card:before{
+  content:"";position:absolute;inset:0;right:auto;top:auto;width:auto;height:auto;
+  border-radius:inherit;filter:none;opacity:1;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.16),transparent 23%),
+    linear-gradient(315deg,rgba(103,232,249,.07),transparent 35%);
+}
+.card:after,.project:after,.stat:after,.warning-card:after{
+  content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:3;
+  background:linear-gradient(120deg,rgba(255,255,255,.12),transparent 20%,transparent 68%,rgba(167,139,250,.1));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 -1px 0 rgba(0,0,0,.35);
+  transform:translateZ(3px);
+}
+.card:hover,.project:hover,.stat:hover,.warning-card:hover{
+  animation-play-state:paused;
+  filter:brightness(1.12);
+  border-color:rgba(196,181,253,.8);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.3),
+             0 12px 0 #090810,0 34px 65px rgba(0,0,0,.56),
+             0 0 42px rgba(139,92,246,.18);
+}
+.card>*{position:relative;z-index:2}
+.card-icon{
+  transform:translateZ(44px);
+  border-radius:14px;
+  background:linear-gradient(145deg,rgba(167,139,250,.28),rgba(83,58,143,.2));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.3),
+             0 5px 0 #493575,0 10px 18px rgba(0,0,0,.45),
+             0 0 25px rgba(167,139,250,.2);
+  animation:iconBob 4s ease-in-out infinite;
+}
+.card:nth-child(2) .card-icon{animation-delay:-1.3s}
+.card:nth-child(3) .card-icon{animation-delay:-2.6s}
+.card h3{transform:translateZ(34px)}
+.card p{transform:translateZ(23px)}
+.card-number{transform:translateZ(18px);text-shadow:0 5px 15px #000}
+/* Project panels: thicker glass-metal slabs */
+.project{
+  background:linear-gradient(145deg,#211b30 0%,#111722 58%,#090b12 100%);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.22),
+             inset 0 -7px 0 rgba(0,0,0,.28),
+             0 8px 0 #08090e,0 23px 45px rgba(0,0,0,.48);
+}
+.project>*{position:relative;z-index:2}
+.project h3{transform:translateZ(38px);text-shadow:0 5px 18px rgba(0,0,0,.45)}
+.project p{transform:translateZ(26px)}
+.project-tag{transform:translateZ(45px)}
+.project-mark{transform:translateZ(25px) rotateY(-12deg);text-shadow:0 8px 25px #000;animation:markFloat 5s ease-in-out infinite}
+/* Stat tiles are miniature 3D blocks */
+.stat{
+  background:linear-gradient(145deg,#211a30,#101018 70%);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.2),
+             inset 0 -5px 0 rgba(0,0,0,.24),
+             0 6px 0 #08070d,0 15px 28px rgba(0,0,0,.4);
+}
+.stat b{transform:translateZ(32px);text-shadow:0 5px 18px rgba(167,139,250,.28)}
+.stat span{display:inline-block;transform:translateZ(22px)}
+/* Warning / hosting box */
+.warning-card{
+  background:linear-gradient(145deg,rgba(61,43,27,.8),rgba(19,17,17,.98));
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.18),
+             inset 0 -6px 0 rgba(0,0,0,.25),
+             0 7px 0 #09080a,0 22px 42px rgba(0,0,0,.45);
+}
+.warning-card>*{position:relative;z-index:2;transform:translateZ(25px)}
+.warning-icon{filter:drop-shadow(0 5px 8px rgba(255,190,110,.35));font-size:2rem}
+/* Contact block as a floating 3D console */
+.contact-panel{
+  border-color:rgba(167,139,250,.45);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.22),
+             inset 0 -8px 0 rgba(0,0,0,.25),
+             0 10px 0 #08070e,0 32px 70px rgba(0,0,0,.5),
+             0 0 50px rgba(139,92,246,.12);
+}
+.contact-panel>*:not(.contact-orb){position:relative;z-index:2;transform:translateZ(34px)}
+.contact-orb{transform-style:preserve-3d;filter:drop-shadow(0 15px 25px rgba(139,92,246,.2))}
+.contact-orb:before{animation:orbInner 9s linear infinite}
+.contact-orb:after{animation:orbInner 12s linear infinite reverse}
+/* Buttons, pills and navigation controls have a physical pressed depth */
+.btn{
+  transform-style:preserve-3d;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),
+             0 5px 0 #4c367f,0 11px 22px rgba(0,0,0,.38);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.btn-primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 6px 0 #513b91,0 13px 25px rgba(0,0,0,.4),0 0 24px rgba(139,92,246,.2)}
+.btn-ghost{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 5px 0 #08080d,0 11px 20px rgba(0,0,0,.32)}
+.btn:hover{transform:translateY(-6px) translateZ(8px) rotateX(5deg);filter:brightness(1.12)}
+.btn:active{transform:translateY(3px) rotateX(-4deg);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #33245c,0 4px 8px rgba(0,0,0,.3)}
+.eyebrow,.nav-cta{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 0 rgba(0,0,0,.4),0 10px 20px rgba(0,0,0,.2);
+}
+.nav a:not(.nav-cta){transition:transform .25s,color .25s,text-shadow .25s}
+.nav a:not(.nav-cta):hover{transform:translateY(-3px);text-shadow:0 0 15px rgba(196,181,253,.6)}
+/* 3D motion layers and ambient animated highlights */
+.card,.project,.stat,.warning-card{overflow:hidden}
+.card .card-icon,.card h3,.card p,.card-number,
+.project h3,.project p,.project-tag,.project-mark{position:relative}
+.card:focus-within,.project:focus-within{outline:1px solid var(--cyan);outline-offset:4px}
+@keyframes panelHover{
+  0%,100%{translate:0 0}
+  50%{translate:0 -5px}
+}
+@keyframes iconBob{
+  0%,100%{transform:translate3d(0,0,44px) rotateY(-7deg)}
+  50%{transform:translate3d(0,-7px,52px) rotateY(9deg)}
+}
+@keyframes markFloat{
+  0%,100%{translate:0 0;rotate:0deg}
+  50%{translate:0 -9px;rotate:5deg}
+}
+@keyframes orbInner{
+  from{rotate:0deg}
+  to{rotate:360deg}
+}
+/* More dimensional section transitions */
+.about-grid{perspective:1200px}
+.about-copy p{transform:translateZ(12px)}
+.visual-stage{transform-style:preserve-3d}
+.ring{filter:drop-shadow(0 0 9px rgba(103,232,249,.3))}
+.cube-face{
+  background:linear-gradient(145deg,rgba(196,181,253,.24),rgba(103,232,249,.06));
+  box-shadow:inset 0 0 40px rgba(167,139,250,.16),inset 0 1px 0 rgba(255,255,255,.3),0 0 35px rgba(167,139,250,.15);
+}
+.logo-3d{filter:drop-shadow(0 18px 22px rgba(0,0,0,.28))}
+footer{position:relative;box-shadow:0 -10px 30px rgba(0,0,0,.12)}
+/* Responsive: keep the depth on touch screens, reduce only the tilt motion */
+@media(max-width:850px){
+  .card,.project,.stat,.warning-card{animation-duration:8s}
+}
+@media(max-width:620px){
+  .card,.project,.stat,.warning-card{animation-duration:9s}
+  .card-icon{animation-duration:5s}
+  .contact-panel{box-shadow:inset 1px 1px 0 rgba(255,255,255,.18),0 6px 0 #08070e,0 18px 36px rgba(0,0,0,.4)}
+  .btn:hover{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.project,.stat,.warning-card,.card-icon,.project-mark,.contact-orb:before,.contact-orb:after{animation:none!important}
+}
+
+
+/* --- Responsive compatibility: desktop, tablet, mobile and touch --- */
+img, video, canvas, svg { max-width: 100%; }
+html, body { width: 100%; min-width: 320px; }
+body { overflow-x: clip; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button, .btn, .nav a { touch-action: manipulation; }
+section, header, footer, main { min-width: 0; }
+.hero-content, .section-head, .about-copy, .contact-panel,
+.card, .project, .warning-card, .stat { min-width: 0; }
+.hero h1, .hero p, .section-head h2, .card h3, .card p,
+.project h3, .project p, .contact-panel h2, .contact-panel p {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 851px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 621px) and (max-width: 1024px) {
+  header { padding-inline: 4%; }
+  .nav { gap: clamp(12px, 2vw, 22px); }
+  .nav a { font-size: .8rem; }
+  section { padding: 92px 5%; }
+  .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 25px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visual-stage { min-height: 300px; }
+  .contact-orb { right: -5%; opacity: .55; }
+}
+@media (max-width: 620px) {
+  header { padding-inline: 5%; }
+  .nav { max-height: calc(100svh - 68px); overflow-y: auto; }
+  .hero { min-height: 92svh; padding-inline: 5%; }
+  .hero p { font-size: .94rem; line-height: 1.7; }
+  .hero-actions { width: 100%; }
+  .hero-actions .btn { width: min(100%, 310px); }
+  section { padding: 76px 5%; }
+  .section-head h2 { letter-spacing: -1.2px; }
+  .cards, .projects { grid-template-columns: minmax(0, 1fr); }
+  .card, .project { transform-style: preserve-3d; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stat { min-width: 0; overflow-wrap: anywhere; }
+  .warning-card { flex-direction: row; }
+  .contact-panel { padding: 28px 20px; }
+  .contact-panel h2 { font-size: clamp(2rem, 10vw, 3.2rem); }
+  .contact-orb { width: 170px; height: 170px; right: -75px; opacity: .25; }
+  footer { gap: 12px; }
+  .cursor-glow { display: none !important; }
+}
+@media (max-width: 360px) {
+  .brand { font-size: 1.08rem; }
+  .logo-3d { font-size: 3.65rem; }
+  .stats { grid-template-columns: 1fr; }
+  .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .stat span { text-align: right; }
+  .warning-card { padding: 18px 15px; }
+  .contact-panel { padding-inline: 16px; }
+}
+@media (hover: none), (pointer: coarse) {
+  .card, .project, .stat, .warning-card, .contact-panel {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card:hover, .project:hover, .btn:hover { transform: none; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero { min-height: 650px; }
+  .nav { max-height: calc(100vh - 68px); overflow-y: auto; }
+}
+
+</style>
+</head>
+<body>
+<div id="progressBar"></div><div id="starTrail"></div>
+<div id="intro"><div><div class="intro-logo">q*5x<span>.</span></div><div class="intro-sub">CODE · CREATE · BUILD</div></div></div>
+<canvas id="particles"></canvas><div class="noise"></div><div class="cursor-glow" id="cursorGlow"></div>
+<header id="header">
+  <a class="brand" href="#home">q*5x<span>.</span> Code</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+  <nav class="nav" id="nav">
+    <a href="#about">L'entreprise</a><a href="#why">Pourquoi nous</a><a href="#projects">Projets</a><a href="#contact" class="nav-cta">Nous contacter ↗</a>
+  </nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-grid"></div><div class="hero-orb"></div>
+  <div class="floating-shape shape-cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="floating-shape shape-diamond" aria-hidden="true"></div>
+  <div class="floating-shape shape-ring" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="eyebrow"><span class="dot"></span> STUDIO WEB INDÉPENDANT</div>
+    <div class="logo-3d" aria-label="q*5x">q*5x<span class="star">.</span></div>
+    <h1>Votre présence en ligne, <span class="gradient-text">à un autre niveau.</span></h1>
+    <p>Nous imaginons et créons des sites web pour les entreprises et les shops qui veulent se démarquer. Du concept à la mise en ligne, on construit votre univers.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#contact">Parler de mon projet <span>↗</span></a><a class="btn btn-ghost" href="#about">Découvrir q*5x ↓</a></div>
+  </div>
+  <div class="scroll-hint">SCROLL TO EXPLORE</div>
+</section>
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="section-head"><div class="kicker">01 / À PROPOS</div><h2>Du code, des idées,<br><span class="gradient-text">du concret.</span></h2></div>
+      <div class="about-copy">
+        <p><strong>q*5x</strong> est une entreprise indépendante qui crée des sites web pour les entreprises et les shops. Notre objectif : donner à chaque projet une présence en ligne moderne, soignée et adaptée à son activité.</p>
+        <p>Créée par <strong>q*5x coco en 2025</strong>, q*5x a déjà réalisé des sites pour plusieurs shops, notamment un shop Discord de nitro et décorations, ainsi qu'un shop Snapchat de vêtements.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>2025</b><span>Année de création</span></div>
+        <div class="stat"><b>100%</b><span>Indépendant</span></div>
+        <div class="stat"><b>Web</b><span>Notre terrain</span></div>
+      </div>
+    </div>
+    <div class="visual-stage reveal delay-2" aria-label="Cube 3D animé">
+      <div class="ring"></div><div class="ring two"></div>
+      <div class="cube-wrap"><div class="cube-face front">q*</div><div class="cube-face back">5x</div><div class="cube-face right">⌘</div><div class="cube-face left">{"}"}</div><div class="cube-face top">✦</div><div class="cube-face bottom">01</div></div>
+    </div>
+  </div>
+</section>
+<section id="why">
+  <div class="section-head reveal"><div class="kicker">02 / POURQUOI Q*5X</div><h2>Un projet sérieux.<br><span class="gradient-text">Une équipe à vos côtés.</span></h2><p>On veut créer des sites dont vous êtes fiers, avec une relation simple et humaine du début à la fin.</p></div>
+  <div class="cards">
+    <article class="card reveal"><div class="card-icon">✦</div><h3>Soutenir de jeunes créateurs</h3><p>q*5x est une entreprise indépendante portée par de jeunes codeurs. En nous confiant votre site, vous soutenez aussi de jeunes talents et leur avenir.</p><span class="card-number">01</span></article>
+    <article class="card reveal delay-1"><div class="card-icon">⚡</div><h3>Un suivi réactif</h3><p>Quelque chose ne vous plaît pas ou ne fonctionne pas ? Nous restons disponibles pour chercher une solution et corriger le problème au plus vite.</p><span class="card-number">02</span></article>
+    <article class="card reveal delay-2"><div class="card-icon">◇</div><h3>Un site à votre image</h3><p>Votre activité est unique. Nous créons une expérience web adaptée à votre entreprise ou votre shop, avec une attention particulière au rendu et à l'utilisation.</p><span class="card-number">03</span></article>
+  </div>
+  <p class="note reveal">* Le délai de résolution d'un problème dépend de sa nature et de sa complexité. Nous vous tenons informé de son avancement.</p>
+</section>
+<section id="projects">
+  <div class="section-head reveal"><div class="kicker">03 / EXPÉRIENCE</div><h2>Des projets qui prennent<br><span class="gradient-text">vie sur le web.</span></h2><p>Quelques exemples de types de projets déjà réalisés par q*5x.</p></div>
+  <div class="projects">
+    <article class="project reveal"><span class="project-tag">DISCORD SHOP</span><div class="project-mark">D</div><h3>Nitro & décorations</h3><p>Un site de présentation pour un shop Discord proposant du Nitro et des décorations.</p></article>
+    <article class="project reveal delay-1"><span class="project-tag">SNAPCHAT SHOP</span><div class="project-mark">S</div><h3>Shop de vêtements</h3><p>Une vitrine en ligne pour présenter une sélection de vêtements et faciliter la découverte du shop.</p></article>
+  </div>
+</section>
+<section id="hosting">
+  <div class="section-head reveal"><div class="kicker">04 / TRANSPARENCE</div><h2>Ce qu'il faut savoir<br><span class="gradient-text">avant de se lancer.</span></h2></div>
+  <div class="warning-card reveal"><div class="warning-icon">ⓘ</div><div><h3>L'hébergement du site</h3><p>Chez q*5x, votre site sera hébergé chez un hébergeur que nous vous conseillerons. L'abonnement et les frais d'hébergement seront donc à votre charge. Nous pouvons vous orienter vers une solution adaptée à votre projet.</p></div></div>
+</section>
+<section id="contact">
+  <div class="contact-panel reveal">
+    <div class="contact-orb"></div>
+    <div class="kicker">05 / CONTACT</div>
+    <h2>On construit <span class="gradient-text">quelque chose ?</span></h2>
+    <p>Vous avez une entreprise, un shop ou une idée de site web ? Contactez-nous sur Snapchat pour discuter de votre projet.</p>
+    <a class="btn btn-primary" href="https://www.snapchat.com/add/ak00099933?share_id=TubPLz5w3xM&amp;locale=fr-BE" target="_blank" rel="noopener noreferrer">Nous contacter sur Snapchat <span>↗</span></a>
+  </div>
+</section>
+</main>
+<footer><div><strong>q*5x Code</strong> — Créons votre présence en ligne.</div><div>Dev by <strong>q*5x coco.</strong> · 2025</div></footer>
+<script>
+const intro=document.getElementById('intro');
+window.addEventListener('load',()=>setTimeout(()=>intro.classList.add('hide'),1450));
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>30),{passive:true});
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+menuBtn.addEventListener('click',()=>{nav.classList.toggle('open');menuBtn.textContent=nav.classList.contains('open')?'×':'☰'});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.textContent='☰'}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const glow=document.getElementById('cursorGlow');
+if(matchMedia('(pointer:fine)').matches){window.addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true})}else{glow.style.display='none'}
+document.querySelectorAll('.card').forEach(card=>{
+ card.addEventListener('pointermove',e=>{if(!matchMedia('(pointer:fine)').matches)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.transform=`perspective(850px) rotateX(${(0.5-y)*9}deg) rotateY(${(x-0.5)*9}deg) translateY(-4px)`});
+ card.addEventListener('pointerleave',()=>card.style.transform='');
+});
+// Particules légères sur canvas, redimensionnées selon l'écran.
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');let dots=[],w,h;
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);dots=Array.from({length:Math.min(75,Math.floor(innerWidth/16))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,v:(Math.random()*.22)+.04,a:Math.random()*.5+.15}))}
+function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const d of dots){d.y-=d.v;if(d.y<0){d.y=innerHeight;d.x=Math.random()*innerWidth}ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fillStyle=`rgba(190,170,255,${d.a})`;ctx.fill()}requestAnimationFrame(animate)}
+resize();addEventListener('resize',resize,{passive:true});animate();
+
+// --- Motion upgrade: scroll depth, pointer parallax and 3D hover ---
+const progressBar=document.getElementById('progressBar');
+let motionTick=false;
+function updateProgress(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ document.documentElement.style.setProperty('--scroll-progress',max>0?(scrollY/max):0);
+ motionTick=false;
+}
+addEventListener('scroll',()=>{if(!motionTick){requestAnimationFrame(updateProgress);motionTick=true}},{passive:true});
+updateProgress();
+
+const finePointer=matchMedia('(pointer:fine)').matches;
+const hero=document.querySelector('.hero');
+const heroContent=document.querySelector('.hero-content');
+if(finePointer && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let px=0,py=0,raf=false;
+ addEventListener('pointermove',e=>{
+   px=(e.clientX/innerWidth-.5);py=(e.clientY/innerHeight-.5);
+   if(!raf){raf=true;requestAnimationFrame(()=>{
+     if(heroContent && scrollY<innerHeight*1.1)heroContent.style.transform=`rotateY(${px*4}deg) rotateX(${-py*3}deg) translate3d(${px*-7}px,${py*-6}px,0)`;
+     document.querySelectorAll('.floating-shape').forEach((el,i)=>el.style.marginLeft=(px*(i+1)*10)+'px');
+     raf=false;
+   })}
+ },{passive:true});
+ addEventListener('scroll',()=>{if(scrollY>innerHeight*1.1&&heroContent)heroContent.style.transform=''});
+}
+
+// More dimensional tilt on project panels and contact panel
+document.querySelectorAll('.project,.contact-panel').forEach(el=>{
+ el.addEventListener('pointermove',e=>{
+   if(!finePointer)return;
+   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   el.style.transform=`perspective(1100px) rotateX(${-y*5}deg) rotateY(${x*5}deg) translateY(-3px)`;
+ });
+ el.addEventListener('pointerleave',()=>el.style.transform='');
+});
+
+// Subtle cursor sparkles on desktop, with a strict element cap
+const trail=document.getElementById('starTrail');let lastTrail=0;
+if(finePointer&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ addEventListener('pointermove',e=>{
+  const now=performance.now();if(now-lastTrail<38)return;lastTrail=now;
+  const d=document.createElement('span');d.className='trail-dot';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';trail.appendChild(d);
+  setTimeout(()=>d.remove(),700);
+ },{passive:true});
+}
+
+
+// Full-surface 3D tilt: cards, project tiles, stats and info panels.
+if(finePointer && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('.card,.project,.stat,.warning-card,.contact-panel').forEach((el)=>{
+    let active=false;
+    el.addEventListener('pointermove',e=>{
+      const r=el.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5;
+      const y=(e.clientY-r.top)/r.height-.5;
+      const strength=el.classList.contains('contact-panel')?3.5:7;
+      el.style.transform=`perspective(1100px) rotateX(${-y*strength}deg) rotateY(${x*strength}deg) translate3d(0,-6px,18px)`;
+      el.style.setProperty('--shine-x',`${(x+.5)*100}%`);
+      el.style.setProperty('--shine-y',`${(y+.5)*100}%`);
+      active=true;
+    });
+    el.addEventListener('pointerleave',()=>{
+      if(active){el.style.transform='';active=false;}
+    });
+  });
+}
+
+</script>
+</body>
+</html>
